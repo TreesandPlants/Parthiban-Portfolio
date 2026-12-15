@@ -1,0 +1,576 @@
+
+.skills-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 125px 7% 110px;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #061c25;
+}
+
+
+/* Underwater video environment */
+
+.skills-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Main particle environment */
+
+.skills-video--particles {
+  z-index: 0;
+  opacity: 0.72;
+  filter: saturate(1.3) brightness(1.05);
+}
+
+/* Moving light and water reflections */
+
+.skills-video--caustics {
+  z-index: 1;
+  opacity: 0.28;
+  mix-blend-mode: screen;
+  filter: saturate(1.1) brightness(1.3);
+}
+
+/* Deep ocean color grading */
+
+.skills-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 20, 29, 0.20),
+      rgba(3, 25, 32, 0.38)
+    ),
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(28, 145, 153, 0.20),
+      transparent 70%
+    );
+}
+
+/* Keep content above both videos */
+.skills-content {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  position: relative;
+  z-index: 3;
+}
+
+.skills-scroll {
+  z-index: 4;
+}
+
+/* Heading */
+
+.skills-heading {
+  max-width: 720px;
+  margin: 0 auto 75px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.skills-section.is-visible .skills-heading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skills-eyebrow {
+  color: #9be4bd;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.skills-heading h2 {
+  color: #fff;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.skills-heading h2 span {
+  color: #9be4bd;
+}
+
+.skills-heading > p:last-child {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* Card layout */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+  align-items: stretch;
+}
+
+.skill-nature-card {
+  height: 100%;
+  min-width: 0;
+}
+
+.skill-card {
+  position: relative;
+  min-width: 0;
+  min-height: 365px;
+  padding: 2px;
+  border-radius: 26px;
+
+  background: rgba(8, 32, 28, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  opacity: 0;
+  transform: translateY(45px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.skill-nature-card .skill-card {
+  height: 100%;
+  opacity: 1;
+  transform: none;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.skill-card:hover {
+  border-color: rgba(155, 228, 189, 0.55);
+  background: rgba(8, 42, 37, 0.48);
+  transform: translateY(-7px);
+}
+
+.skill-nature-card .skill-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(155, 228, 189, 0.55);
+  background: rgba(8, 42, 37, 0.58);
+}
+
+.skill-card-content {
+  position: relative;
+  height: 100%;
+  min-height: 360px;
+  padding: 30px 25px 25px;
+  border-radius: 24px;
+  overflow: visible;
+}
+
+.skill-card-number {
+  display: inline-block;
+  color: rgba(155, 228, 189, 0.65);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.skill-card h3 {
+  color: #fff;
+  font-family: 'Fraunces', serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  min-height: 38px;
+}
+
+.skill-category-description {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  min-height: 46px;
+}
+
+/* Floating logo chips */
+
+.skill-orbit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px 12px;
+  margin: 35px -5px 15px;
+  padding: 8px 0 12px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.skill-orbit.is-ready {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-logo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 82px;
+  min-height: 83px;
+  padding: 12px 10px;
+
+  color: #fff;
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+
+  cursor: pointer;
+  animation: skillFloat 4s ease-in-out infinite;
+  animation-delay: calc(var(--logo-index) * -0.7s);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.skill-logo:nth-child(even) {
+  transform: translateY(9px);
+}
+
+.skill-logo:hover,
+.skill-logo.active {
+  background: rgba(155, 228, 189, 0.16);
+  border-color: rgba(155, 228, 189, 0.7);
+  box-shadow: 0 0 22px rgba(87, 218, 166, 0.2);
+  transform: translateY(-7px) scale(1.06);
+}
+
+.skill-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: #9be4bd;
+  transition: color 0.3s ease;
+}
+
+.skill-logo:hover .skill-logo-icon,
+.skill-logo.active .skill-logo-icon {
+  color: #fff;
+}
+
+.skill-logo-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Expandable skill description */
+
+.skill-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition:
+    grid-template-rows 0.4s ease,
+    opacity 0.3s ease,
+    margin 0.4s ease;
+}
+
+.skill-detail.show {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 15px;
+}
+
+.skill-detail-content {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  padding: 0 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  transition: padding 0.3s ease;
+}
+
+.skill-detail.show .skill-detail-content {
+  padding: 16px 14px;
+}
+
+.skill-detail-icon {
+  flex-shrink: 0;
+  color: #9be4bd;
+  font-size: 1.4rem;
+  margin-top: 2px;
+}
+
+.skill-detail-content h4 {
+  color: #9be4bd;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.skill-detail-content p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Hint */
+
+.skills-hint {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  margin-top: 45px;
+}
+
+.skills-hint span {
+  color: #9be4bd;
+  margin-right: 5px;
+}
+
+/* Scroll indicator */
+
+.skills-scroll {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  z-index: 2;
+}
+
+.skills-scroll span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+}
+
+.skills-scroll-line {
+  width: 1px;
+  height: 35px;
+  background: linear-gradient(
+    to bottom,
+    #9be4bd,
+    transparent
+  );
+  animation: skillsScroll 1.8s ease-in-out infinite;
+}
+
+/* Animations */
+
+@keyframes skillFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes skillsScroll {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scaleY(0.7);
+    transform-origin: top;
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .skills-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .skill-nature-card:last-child {
+  grid-column: 1 / -1;
+  max-width: 550px;
+  width: 100%;
+  justify-self: center;
+}
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .skills-section {
+    min-height: auto;
+    padding: 100px 6% 110px;
+  }
+
+  .skills-heading {
+    margin-bottom: 50px;
+  }
+
+  .skills-heading h2 {
+    font-size: 2.5rem;
+  }
+
+  .skills-heading > p:last-child {
+    font-size: 0.9rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .skill-nature-card,
+.skill-nature-card:last-child {
+  grid-column: auto;
+  max-width: 100%;
+  min-height: 0;
+}
+  .skill-card-content {
+    min-height: 0;
+    padding: 25px 20px;
+  }
+
+  .skill-orbit {
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .skill-logo {
+    min-width: 75px;
+    min-height: 78px;
+  }
+
+  .skills-hint {
+    margin-top: 35px;
+    line-height: 1.7;
+  }
+
+  .skills-scroll {
+    bottom: 25px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-video,
+  .skill-logo,
+  .skills-scroll-line {
+    display: none;
+    animation: none;
+  }
+
+  .skills-section {
+    background: #061c25;
+  }
+
+  .skill-card,
+  .skills-heading {
+    transition: none;
+  }
+
+  .skills-section.is-visible .skills-heading {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mobile optimization */
+
+@media (max-width: 650px) {
+  .skills-video--particles {
+    opacity: 0.58;
+  }
+
+  /* Keep the mobile experience lightweight */
+  .skills-video--caustics {
+    display: none;
+  }
+
+  .skills-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(3, 20, 29, 0.48),
+        rgba(3, 25, 32, 0.65)
+      );
+  }
+}
+.skill-detail-content {
+  background: rgba(155, 228, 189, 0.09);
+  border: 1px solid rgba(155, 228, 189, 0.24);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.skill-detail.show .skill-detail-content {
+  animation: skillDetailReveal 0.45s ease both;
+}
+
+@keyframes skillDetailReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,231 @@
+
+/* =================================
+   PROFILE INTERACTIVE STAGE
+================================= */
+
+.profile-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  perspective: 1100px;
+}
+
+/* =================================
+   PROFILE CARD
+================================= */
+
+.profile-card {
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+
+  position: relative;
+
+  width: 100%;
+  max-width: 370px;
+
+  aspect-ratio: 3 / 4;
+
+  transform:
+    rotateX(var(--rotate-x))
+    rotateY(var(--rotate-y));
+
+  transform-style: preserve-3d;
+
+  transition: transform 180ms ease-out;
+
+  border-radius: 24px;
+
+  isolation: isolate;
+}
+
+/* =================================
+   IMAGE
+================================= */
+
+.profile-image-wrap {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  position: relative;
+  z-index: 2;
+
+  filter: drop-shadow(
+    0 12px 22px rgba(0, 0, 0, 0.25)
+  );
+}
+
+/* =================================
+   POINTER SPOTLIGHT
+================================= */
+
+.profile-glow {
+  position: absolute;
+  inset: 0;
+
+  z-index: 3;
+
+  border-radius: inherit;
+
+  background: radial-gradient(
+    circle 160px at var(--mouse-x) var(--mouse-y),
+    rgba(155, 228, 189, 0.27),
+    transparent 75%
+  );
+
+  opacity: 0;
+  transition: opacity 300ms ease;
+
+  pointer-events: none;
+}
+
+.profile-card:hover .profile-glow {
+  opacity: 1;
+}
+
+/* =================================
+   GLASS SHINE
+================================= */
+
+.profile-card-shine {
+  position: absolute;
+  inset: 0;
+
+  z-index: 4;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    125deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.13) 45%,
+    transparent 65%
+  );
+
+  background-size: 250% 250%;
+  background-position: 100% 100%;
+
+  opacity: 0;
+  transition:
+    opacity 400ms ease,
+    background-position 600ms ease;
+
+  pointer-events: none;
+}
+
+.profile-card:hover .profile-card-shine {
+  opacity: 1;
+  background-position: 0% 0%;
+}
+
+/* =================================
+   ANIMATED FRAME GLOW
+================================= */
+
+.profile-card-border {
+  position: absolute;
+  inset: 0;
+
+  z-index: 5;
+
+  border-radius: inherit;
+  padding: 1.5px;
+
+  background: conic-gradient(
+    from var(--frame-angle, 0deg),
+    transparent 0deg,
+    transparent 240deg,
+    #9be4bd 290deg,
+    #ffffff 315deg,
+    #9be4bd 335deg,
+    transparent 360deg
+  );
+
+  opacity: 0;
+  transition: opacity 300ms ease;
+
+  pointer-events: none;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.profile-card:hover .profile-card-border {
+  opacity: 1;
+  animation: profileFrameSpin 2.5s linear infinite;
+}
+
+@property --frame-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes profileFrameSpin {
+  to {
+    --frame-angle: 360deg;
+  }
+}
+
+/* =================================
+   MOBILE / TOUCH
+================================= */
+
+@media (max-width: 768px) {
+  .profile-card {
+    max-width: 290px;
+    transition: transform 100ms ease-out;
+  }
+}
+
+@media (hover: none) {
+  .profile-glow {
+    opacity: 0;
+  }
+
+  .profile-card-border {
+    opacity: 0.55;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-card {
+    transform: none !important;
+    transition: none;
+  }
+
+  .profile-card-border {
+    animation: none !important;
+  }
+}

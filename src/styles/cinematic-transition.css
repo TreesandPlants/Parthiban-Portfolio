@@ -1,0 +1,64 @@
+
+.cinematic-transition {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 40;
+  isolation: isolate;
+}
+
+.cinematic-transition-layer {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  background: transparent;
+}
+
+.cinematic-transition-video {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  filter: saturate(0.95) brightness(0.98) contrast(1.04);
+  mix-blend-mode: screen;
+}
+
+.cinematic-transition-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 18, 24, 0.02),
+    rgba(5, 18, 24, 0.08),
+    rgba(5, 18, 24, 0.15)
+  );
+}
+
+@media (max-width: 768px) {
+  .cinematic-transition-video {
+    object-position: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-transition {
+    display: none;
+  }
+}

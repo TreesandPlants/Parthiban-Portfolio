@@ -1,0 +1,215 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-body: "Inter", sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+
+  --color-text: #ffffff;
+  --color-accent: #8ee6bd;
+
+  --nav-bg: rgba(12, 22, 30, 0.55);
+  --section-padding: 100px 8%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #0b1724;
+  color: var(--color-text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portfolio {
+  width: 100%;
+  overflow: clip;
+}
+
+.portfolio-section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: var(--section-padding);
+  isolation: isolate;
+}
+
+.section-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 22px;
+  opacity: 0.8;
+}
+
+.section-content h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+
+.section-content > p:not(.section-label) {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.8;
+  max-width: 600px;
+}
+
+/* Temporary scene backgrounds */
+
+.scene-hero {
+  background: linear-gradient(
+    120deg,
+    #0b1724,
+    #153c35,
+    #355b45
+  );
+}
+
+.scene-air {
+  background: linear-gradient(
+    180deg,
+    #71b8e3,
+    #c4e4f4,
+    #819eac
+  );
+}
+
+.scene-water {
+  background: linear-gradient(
+    160deg,
+    #063957,
+    #087e9f,
+    #42b8c9
+  );
+}
+
+.scene-land {
+  background: linear-gradient(
+    180deg,
+    #a8d7e7,
+    #6eaa76,
+    #315d3b
+  );
+}
+
+.scene-fire {
+  background: linear-gradient(
+    180deg,
+    #442e40,
+    #a15c42,
+    #d1a36a
+  );
+}
+
+.scene-forest {
+  background: linear-gradient(
+    160deg,
+    #071d19,
+    #123b2b,
+    #28523b
+  );
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 100px 24px;
+  }
+
+  .portfolio-section {
+    min-height: 85vh;
+  }
+
+  .section-content h1 {
+    font-size: clamp(2.5rem, 12vw, 4.5rem);
+  }
+
+  .section-content > p:not(.section-label) {
+    font-size: 1rem;
+  }
+}
+
+
+/* Section navigation offset */
+.portfolio-section {
+  scroll-margin-top: 110px;
+}
+
+/* Better keyboard navigation */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Portfolio visibility before and after the Earth entrance */
+
+.portfolio {
+  transition: opacity 0.9s ease;
+}
+
+.portfolio-waiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.portfolio-entered {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Prevent scrolling while the landing screen is active */
+body:has(.landing) {
+  overflow: hidden;
+}
+
+/* Portfolio entrance accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio {
+    transition: none;
+  }
+}
+

@@ -1,0 +1,663 @@
+
+/* =================================
+   ABOUT SECTION
+================================= */
+
+.about-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+  padding: 120px 8%;
+
+  background: #102a2c;
+  color: #fff;
+}
+
+/* Forest background */
+
+.about-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 20, 24, 0.42),
+      rgba(5, 20, 24, 0.18)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(5, 20, 24, 0.35),
+      transparent
+    );
+}
+
+/* =================================
+   MAIN COMPOSITION
+================================= */
+
+.about-container {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+
+  align-items: center;
+  gap: 45px;
+}
+
+/* =================================
+   INTERACTIVE PROFILE ENTRANCE
+================================= */
+
+.about-profile-reveal {
+  opacity: 0;
+  transform: translateY(25px) scale(0.97);
+}
+
+.about-section.is-visible .about-profile-reveal {
+  animation: profileEntrance 900ms cubic-bezier(0.2, 0.8, 0.2, 1)
+    100ms forwards;
+}
+
+@keyframes profileEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =================================
+   MAIN GLASS CARD
+================================= */
+
+.about-glass-card {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  padding: 42px;
+
+  background: rgba(8, 32, 28, 0.38);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 26px;
+
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* =================================
+   ABOUT TEXT
+================================= */
+
+.about-eyebrow {
+  color: #9be4bd;
+
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  font-weight: 600;
+
+  margin: 0;
+}
+
+.about-content h2 {
+  margin: 22px 0;
+
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.1;
+}
+
+/* First heading line */
+.about-content h2 > .about-heading-first {
+  display: inline;
+  color: inherit;
+}
+
+/* Second heading line */
+.about-content h2 > .about-heading-second {
+  display: block;
+  color: #9be4bd;
+}
+
+/* Name */
+
+.about-name {
+  margin: 18px 0 14px;
+
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.about-name > span {
+  color: #9be4bd;
+
+  font-family: 'Fraunces', serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+}
+
+/* Descriptions */
+
+.about-description {
+  max-width: 590px;
+
+  color: rgba(255, 255, 255, 0.88);
+
+  font-size: 1rem;
+  line-height: 1.85;
+
+  margin: 0 0 16px;
+}
+
+/* =================================
+   AREAS OF INTEREST CARD
+================================= */
+
+.about-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-detail-card {
+  padding: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.detail-label {
+  color: #9be4bd;
+
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+/* =================================
+   INTEREST TAGS
+================================= */
+
+.about-interests {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.about-interests .interest-tag {
+  padding: 9px 13px;
+
+  border-radius: 30px;
+
+  background: rgba(155, 228, 189, 0.13);
+  border: 1px solid rgba(155, 228, 189, 0.3);
+
+  color: #e4ffef;
+  font-size: 0.82rem;
+
+  opacity: 0;
+  transform: translateY(12px) scale(0.94);
+  transform-origin: center;
+}
+
+/* Individual tag reveal */
+
+.about-interests .interest-tag.is-visible {
+  animation: interestTagReveal 550ms cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+.about-interests .interest-tag:nth-child(1).is-visible {
+  animation-delay: 100ms;
+}
+
+.about-interests .interest-tag:nth-child(2).is-visible {
+  animation-delay: 400ms;
+}
+
+.about-interests .interest-tag:nth-child(3).is-visible {
+  animation-delay: 700ms;
+}
+
+@keyframes interestTagReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 1050px) {
+  .about-container {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 30px;
+  }
+
+  .about-glass-card {
+    padding: 32px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 100px 6%;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-profile-reveal {
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-glass-card {
+    padding: 28px;
+    border-radius: 22px;
+  }
+
+  .about-content h2 {
+    font-size: 2.8rem;
+  }
+
+  .about-description {
+    font-size: 0.95rem;
+  }
+
+  .about-detail-card {
+    padding: 20px;
+  }
+
+  .about-name {
+    font-size: 1.1rem;
+  }
+
+  .about-name > span {
+    font-size: 1.45rem;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-video {
+    display: none;
+  }
+
+  .about-profile-reveal,
+  .about-section.is-visible .about-profile-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .about-interests .interest-tag,
+  .about-interests .interest-tag.is-visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+
+/* =================================
+   RESUME CTA
+================================= */
+
+.about-resume-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.about-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border: 1px solid rgba(155, 228, 189, 0.55);
+  border-radius: 35px;
+  background: rgba(155, 228, 189, 0.15);
+  color: #e4ffef;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.35s ease;
+  box-shadow: 0 0 18px rgba(91, 168, 105, 0.12);
+}
+
+.about-resume-btn:hover {
+  background: #9be4bd;
+  color: #102619;
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 25px rgba(91, 168, 105, 0.25),
+    0 0 35px rgba(91, 168, 105, 0.2);
+}
+
+.resume-btn-icon {
+  font-size: 1.15rem;
+  transition: transform 0.3s ease;
+}
+
+.about-resume-btn:hover .resume-btn-icon {
+  transform: translate(3px, -3px);
+}
+
+.resume-btn-caption {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.75rem;
+  letter-spacing: 0.4px;
+}
+
+/* =================================
+   RESUME MODAL
+================================= */
+
+.resume-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(2, 12, 7, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: resumeModalFade 0.3s ease both;
+}
+
+.resume-modal-content {
+  width: min(1100px, 100%);
+  height: min(90vh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(155, 228, 189, 0.3);
+  border-radius: 20px;
+  background: rgba(9, 30, 21, 0.96);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45);
+  animation: resumeModalScale 0.4s ease both;
+}
+
+/* Modal header */
+
+.resume-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.resume-modal-label {
+  color: #9be4bd;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+}
+
+.resume-modal-header h3 {
+  margin-top: 5px;
+  color: #fff;
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+}
+
+.resume-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Download CTA */
+
+.resume-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border: 1px solid rgba(155, 228, 189, 0.5);
+  border-radius: 30px;
+  background: #9be4bd;
+  color: #102619;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.resume-download-btn:hover {
+  background: #d1efd0;
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(91, 168, 105, 0.35);
+}
+
+/* Close button */
+
+.resume-close-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.resume-close-btn:hover {
+  background: rgba(155, 228, 189, 0.2);
+  border-color: #9be4bd;
+  transform: rotate(90deg);
+}
+
+/* PDF viewer */
+
+.resume-pdf-container {
+  flex: 1;
+  min-height: 0;
+  padding: 15px;
+  background: rgba(2, 12, 7, 0.7);
+}
+
+.resume-pdf {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Animations */
+
+@keyframes resumeModalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes resumeModalScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .resume-modal {
+    padding: 10px;
+  }
+
+  .resume-modal-content {
+    height: 94svh;
+    border-radius: 15px;
+  }
+
+  .resume-modal-header {
+    padding: 14px;
+  }
+
+  .resume-modal-header h3 {
+    font-size: 1.2rem;
+  }
+
+  .resume-modal-actions {
+    gap: 8px;
+  }
+
+  .resume-download-btn {
+    padding: 10px 12px;
+    font-size: 0.7rem;
+  }
+
+  .resume-close-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .resume-pdf-container {
+    padding: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-modal,
+  .resume-modal-content {
+    animation: none;
+  }
+
+  .about-resume-btn,
+  .resume-download-btn,
+  .resume-close-btn,
+  .resume-btn-icon {
+    transition: none;
+  }
+}
+
+/* RESUME CTA */
+.about-resume-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.about-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border: 1px solid rgba(155, 228, 189, 0.55);
+  border-radius: 35px;
+  background: rgba(155, 228, 189, 0.15);
+  color: #e4ffef;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.35s ease;
+  box-shadow: 0 0 18px rgba(91, 168, 105, 0.12);
+}
+
+.about-resume-btn:hover {
+  background: #9be4bd;
+  color: #102619;
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 25px rgba(91, 168, 105, 0.25),
+    0 0 35px rgba(91, 168, 105, 0.2);
+}
+
+.resume-btn-icon {
+  font-size: 1.15rem;
+  transition: transform 0.3s ease;
+}
+
+.about-resume-btn:hover .resume-btn-icon {
+  transform: translate(3px, -3px);
+}
+
+.resume-btn-caption {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.75rem;
+  letter-spacing: 0.4px;
+}
+
+/* SEQUENTIAL RESUME CTA REVEAL */
+.about-resume-action {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    visibility 0.7s ease;
+}
+
+.about-resume-action.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}

@@ -1,0 +1,110 @@
+
+.nature-card {
+  position: relative;
+  isolation: isolate;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0 round 20px);
+  transform: scale(0.99);
+}
+
+/* Main card reveal */
+.nature-card.is-revealed {
+  animation: natureCardDraw 900ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--reveal-delay, 0ms) forwards;
+}
+
+/* Border draws from left to right */
+.nature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border: 1.5px solid rgba(155, 228, 189, 0.9);
+  border-radius: inherit;
+  clip-path: inset(0 100% 0 0 round 20px);
+  pointer-events: none;
+}
+
+.nature-card.is-revealed::before {
+  animation: natureBorderDraw 900ms ease-out
+    var(--reveal-delay, 0ms) forwards;
+}
+
+/* Soft leaf-inspired glow */
+.nature-card--leaf::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 65%;
+  height: 65%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(155, 228, 189, 0.17),
+    transparent 70%
+  );
+  filter: blur(25px);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+  pointer-events: none;
+}
+
+.nature-card--leaf.is-revealed::after {
+  animation: natureLeafGlow 1200ms ease-out
+    var(--reveal-delay, 0ms) forwards;
+}
+
+@keyframes natureCardDraw {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 20px);
+    transform: scale(0.99);
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 20px);
+    transform: scale(1);
+  }
+}
+
+@keyframes natureBorderDraw {
+  to {
+    clip-path: inset(0 0 0 0 round 20px);
+  }
+}
+
+@keyframes natureLeafGlow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nature-card,
+  .nature-card.is-revealed {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    animation: none;
+  }
+
+  .nature-card::before,
+  .nature-card::after {
+    display: none;
+    animation: none;
+  }
+}

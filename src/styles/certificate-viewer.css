@@ -1,0 +1,231 @@
+
+.certificate-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(3, 15, 12, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: certificateFadeIn 0.3s ease;
+}
+
+.certificate-viewer-panel {
+  width: min(1100px, 100%);
+  height: min(850px, 92vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(164, 213, 174, 0.22);
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(19, 48, 38, 0.98),
+      rgba(7, 25, 21, 0.98)
+    );
+  box-shadow: 0 25px 100px rgba(0, 0, 0, 0.55);
+  animation: certificatePanelIn 0.4s ease;
+}
+
+.certificate-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.certificate-viewer-eyebrow {
+  color: #a6c9a7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.certificate-viewer-heading h2 {
+  margin: 7px 0 3px;
+  color: #f1f6ed;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(20px, 3vw, 27px);
+  font-weight: 500;
+}
+
+.certificate-viewer-heading p {
+  margin: 0;
+  color: rgba(232, 241, 228, 0.58);
+  font-size: 12px;
+}
+
+.certificate-close {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f2f5ed;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.certificate-close:hover {
+  background: rgba(117, 171, 119, 0.2);
+  border-color: rgba(166, 201, 167, 0.6);
+  transform: rotate(90deg);
+}
+
+.certificate-viewer-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(75, 112, 79, 0.13),
+      transparent 70%
+    );
+}
+
+.certificate-pdf-preview {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #f5f5f5;
+}
+
+.certificate-image-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.certificate-image-container img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 5px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.certificate-viewer-footer {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.certificate-viewer-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(232, 241, 228, 0.65);
+  font-size: 12px;
+}
+
+.certificate-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9bc99a;
+  box-shadow: 0 0 10px rgba(155, 201, 154, 0.7);
+}
+
+.certificate-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid rgba(175, 216, 168, 0.4);
+  border-radius: 30px;
+  background: rgba(105, 151, 99, 0.2);
+  color: #e6f2df;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.certificate-download:hover {
+  background: rgba(126, 180, 115, 0.35);
+  border-color: rgba(190, 229, 181, 0.75);
+  transform: translateY(-2px);
+}
+
+@keyframes certificateFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes certificatePanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .certificate-viewer {
+    padding: 10px;
+  }
+
+  .certificate-viewer-panel {
+    height: 94vh;
+    border-radius: 14px;
+  }
+
+  .certificate-viewer-header {
+    padding: 16px;
+  }
+
+  .certificate-viewer-content {
+    padding: 10px;
+  }
+
+  .certificate-viewer-footer {
+    min-height: 62px;
+    padding: 10px 15px;
+  }
+
+  .certificate-download {
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-viewer,
+  .certificate-viewer-panel {
+    animation: none;
+  }
+}

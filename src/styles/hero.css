@@ -1,0 +1,817 @@
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #08151b;
+  color: #ffffff;
+}
+
+/* Mountain video */
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+
+/* Cinematic overlay */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 13, 19, 0.82) 0%,
+      rgba(3, 13, 19, 0.50) 45%,
+      rgba(3, 13, 19, 0.08) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(3, 13, 19, 0.48),
+      transparent 35%
+    );
+}
+
+/* Main content */
+
+.hero-content {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 120px 7% 100px;
+}
+
+.hero-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 4px;
+  font-weight: 600;
+  color: #a7e7c5;
+  margin-bottom: 25px;
+}
+
+.hero-content h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 6.5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 0;
+  max-width: 850px;
+}
+
+.hero-content h2 span {
+  color: #b5e5c9;
+}
+
+.hero-description {
+  max-width: 570px;
+  margin-top: 26px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+/* Typing cursor */
+
+.typing-cursor::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.85em;
+  margin-left: 5px;
+  vertical-align: -0.05em;
+  background: #b5e5c9;
+  animation: cursorBlink 0.75s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* CTA buttons */
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.hero-buttons.is-visible {
+  animation: buttonsReveal 0.9s ease-out both;
+}
+
+@keyframes buttonsReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 25px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.hero-btn.primary {
+  background: #b5e5c9;
+  color: #10251c;
+}
+
+.hero-btn.primary:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+}
+
+.hero-btn.secondary {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+}
+
+.hero-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-3px);
+}
+
+/* Scroll indicator */
+
+.hero-scroll {
+  position: absolute;
+  bottom: 30px;
+  left: 7%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+  pointer-events: none;
+}
+
+.hero-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-line {
+  width: 48px;
+  height: 1px;
+  background: #b5e5c9;
+}
+
+/* Animation */
+
+@keyframes contentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+  .hero-video {
+    object-position: 58% center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(3, 13, 19, 0.72),
+        rgba(3, 13, 19, 0.35)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(3, 13, 19, 0.55),
+        transparent
+      );
+  }
+
+  .hero-content {
+    padding: 110px 7% 130px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.8rem, 11vw, 4.5rem);
+    letter-spacing: -1px;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+  }
+
+  .hero-scroll {
+    left: 7%;
+    bottom: 25px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor::after {
+    animation: none;
+  }
+
+  .hero-buttons.is-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-scroll {
+    transition: none;
+  }
+}
+
+/* =================================
+   MODERN PILL CTA BUTTONS
+================================= */
+
+/* Keep the existing button layout and spacing */
+.hero-buttons.is-visible {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* Sequential button entrance */
+.hero-buttons.is-visible a {
+  animation: ctaPillReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* First button */
+.hero-buttons.is-visible a:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+/* Second button */
+.hero-buttons.is-visible a:nth-child(2) {
+  animation-delay: 200ms;
+}
+
+/* Modern rounded pill appearance */
+.hero-buttons a {
+  border-radius: 999px;
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease,
+    filter 300ms ease;
+}
+
+/* Subtle hover interaction */
+.hero-buttons a:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.22);
+}
+
+/* Entrance animation */
+@keyframes ctaPillReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-buttons.is-visible a {
+    animation: none;
+  }
+
+  .hero-buttons a {
+    transition: none;
+  }
+}
+
+/* =========================================
+   CENTERED HERO LAYOUT
+========================================= */
+
+.hero-content {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 125px 7% 115px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Balanced cinematic overlay */
+
+.hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 13, 19, 0.55) 0%,
+      rgba(3, 13, 19, 0.25) 50%,
+      rgba(3, 13, 19, 0.55) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(3, 13, 19, 0.58),
+      transparent 45%
+    );
+}
+
+/* Eyebrow */
+
+.hero-eyebrow {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+/* =========================================
+   PROMINENT INTERACTIVE NAME
+========================================= */
+
+.hero-name-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.hero-name {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 10px 5px;
+
+  border: none;
+  background: transparent;
+  color: #d5f2df;
+
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: clamp(3px, 0.7vw, 8px);
+
+  cursor: pointer;
+  isolation: isolate;
+  overflow: visible;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-name-text {
+  position: relative;
+  z-index: 2;
+
+  transition:
+    color 350ms ease,
+    text-shadow 350ms ease;
+}
+
+.hero-name:hover .hero-name-text,
+.hero-name.is-animating .hero-name-text {
+  color: #ffffff;
+  text-shadow:
+    0 0 15px rgba(167, 231, 197, 0.45),
+    0 0 35px rgba(167, 231, 197, 0.25);
+}
+
+.hero-name-underline {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a7e7c5,
+    #ffffff
+  );
+
+  transition: width 450ms ease;
+}
+
+.hero-name:hover .hero-name-underline,
+.hero-name.is-animating .hero-name-underline {
+  width: 100%;
+}
+
+/* =========================================
+   REAL IMAGE-BASED LEAVES
+========================================= */
+
+.leaf-particle {
+  position: absolute;
+  z-index: 3;
+
+  left: -35px;
+  top: var(--leaf-start-y);
+
+  width: var(--leaf-size);
+  height: auto;
+
+  opacity: 0;
+  pointer-events: none;
+
+  will-change: left, top, transform, opacity;
+}
+
+.leaf-particle img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+  user-select: none;
+
+  filter:
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Individual movement variations */
+
+.leaf-one {
+  --leaf-size: 24px;
+  --leaf-start-y: -15px;
+  --leaf-end-y: -48px;
+  --leaf-rotation: 360deg;
+  --leaf-delay: 0ms;
+}
+
+.leaf-two {
+  --leaf-size: 17px;
+  --leaf-start-y: 25px;
+  --leaf-end-y: 55px;
+  --leaf-rotation: -260deg;
+  --leaf-delay: 120ms;
+}
+
+.leaf-three {
+  --leaf-size: 21px;
+  --leaf-start-y: -40px;
+  --leaf-end-y: -15px;
+  --leaf-rotation: 430deg;
+  --leaf-delay: 260ms;
+}
+
+.leaf-four {
+  --leaf-size: 15px;
+  --leaf-start-y: 45px;
+  --leaf-end-y: 15px;
+  --leaf-rotation: -350deg;
+  --leaf-delay: 390ms;
+}
+
+.leaf-five {
+  --leaf-size: 19px;
+  --leaf-start-y: -25px;
+  --leaf-end-y: -60px;
+  --leaf-rotation: 280deg;
+  --leaf-delay: 520ms;
+}
+
+.leaf-six {
+  --leaf-size: 22px;
+  --leaf-start-y: 15px;
+  --leaf-end-y: 45px;
+  --leaf-rotation: -430deg;
+  --leaf-delay: 650ms;
+}
+
+.leaf-seven {
+  --leaf-size: 14px;
+  --leaf-start-y: -50px;
+  --leaf-end-y: 30px;
+  --leaf-rotation: 500deg;
+  --leaf-delay: 780ms;
+}
+
+/* Sweep animation */
+
+.hero-name.is-animating .leaf-particle {
+  animation: imageLeafSweep 1.15s cubic-bezier(0.25, 0.45, 0.35, 1) both;
+  animation-delay: var(--leaf-delay);
+}
+
+@keyframes imageLeafSweep {
+  0% {
+    left: -35px;
+    top: var(--leaf-start-y);
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.65);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  30% {
+    transform: translate(18px, -22px) rotate(100deg) scale(1);
+  }
+
+  50% {
+    transform: translate(-8px, 15px) rotate(220deg) scale(0.95);
+  }
+
+  72% {
+    transform: translate(20px, -12px) rotate(310deg) scale(0.85);
+    opacity: 0.9;
+  }
+
+  100% {
+    left: calc(100% + 35px);
+    top: var(--leaf-end-y);
+    opacity: 0;
+    transform: translate(0, 0) rotate(var(--leaf-rotation)) scale(0.7);
+  }
+}
+
+.hero-name:focus-visible {
+  outline: 2px solid #a7e7c5;
+  outline-offset: 8px;
+}
+
+/* =========================================
+   CENTERED TAGLINE AND DESCRIPTION
+========================================= */
+
+.hero-content h1 {
+  width: 100%;
+  max-width: 1000px;
+
+  text-align: center;
+  font-size: clamp(2.8rem, 6.5vw, 5.8rem);
+  line-height: 1.12;
+
+  margin: 8px auto 0;
+}
+
+.hero-description {
+  width: 100%;
+  max-width: 760px;
+
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+/* Center CTA buttons */
+
+.hero-buttons {
+  justify-content: center;
+  align-items: center;
+  margin-top: 32px;
+}
+
+/* Center scroll indicator */
+
+.hero-scroll {
+  left: 50%;
+  transform: translate(-50%, 12px);
+  justify-content: center;
+}
+
+.hero-scroll.is-visible {
+  transform: translate(-50%, 0);
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 768px) {
+  .hero-content {
+    padding: 120px 6% 135px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.8rem, 10vw, 4.5rem);
+    letter-spacing: 3px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    letter-spacing: -1px;
+  }
+
+  .hero-description {
+    max-width: 600px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .hero-buttons {
+    gap: 12px;
+  }
+
+  .leaf-one {
+  --leaf-size: 34px;
+  --leaf-start-y: -15px;
+  --leaf-end-y: -48px;
+  --leaf-rotation: 360deg;
+  --leaf-delay: 0ms;
+  --leaf-arc: -35px;
+}
+
+.leaf-two {
+  --leaf-size: 22px;
+  --leaf-start-y: 25px;
+  --leaf-end-y: 55px;
+  --leaf-rotation: -260deg;
+  --leaf-delay: 120ms;
+}
+
+.leaf-three {
+  --leaf-size: 25px;
+  --leaf-start-y: -40px;
+  --leaf-end-y: -15px;
+  --leaf-rotation: 430deg;
+  --leaf-delay: 260ms;
+}
+
+.leaf-four {
+  --leaf-size: 20px;
+  --leaf-start-y: 45px;
+  --leaf-end-y: 15px;
+  --leaf-rotation: -350deg;
+  --leaf-delay: 390ms;
+}
+
+.leaf-five {
+  --leaf-size: 24px;
+  --leaf-start-y: -25px;
+  --leaf-end-y: -60px;
+  --leaf-rotation: 280deg;
+  --leaf-delay: 520ms;
+}
+
+.leaf-six {
+  --leaf-size: 26px;
+  --leaf-start-y: 15px;
+  --leaf-end-y: 45px;
+  --leaf-rotation: -430deg;
+  --leaf-delay: 650ms;
+}
+
+.leaf-seven {
+  --leaf-size: 19px;
+  --leaf-start-y: -50px;
+  --leaf-end-y: 30px;
+  --leaf-rotation: 500deg;
+  --leaf-delay: 780ms;
+}
+}
+
+@media (max-width: 480px) {
+  .hero-content {
+    padding: 115px 6% 130px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+    letter-spacing: 2px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.15rem, 9vw, 3.2rem);
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-buttons a {
+    width: min(240px, 100%);
+  }
+
+  .hero-scroll {
+    bottom: 22px;
+    font-size: 0.58rem;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name-text,
+  .hero-name-underline {
+    transition: none;
+  }
+
+  .hero-name.is-animating .leaf-particle {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Visitor guidance above scroll indicator */
+
+.hero-scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 66px;
+
+  width: max-content;
+  max-width: 90%;
+
+  transform: translate(-50%, 10px);
+  opacity: 0;
+
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  text-align: center;
+
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+
+  pointer-events: none;
+}
+
+.hero-scroll-hint.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 480px) {
+  .hero-scroll-hint {
+    bottom: 65px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-hint {
+    transition: none;
+  }
+}
+
+/* Typing cursor inside the interactive name */
+
+.hero-name-text .typing-cursor::after {
+  background: #b5e5c9;
+}
+
+/* Keep the scroll text aligned while typing */
+
+.hero-scroll span {
+  white-space: nowrap;
+}
+
+/* Visitor guidance typing area */
+
+.hero-scroll-hint {
+  min-height: 1.2em;
+}
