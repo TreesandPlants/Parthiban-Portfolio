@@ -11,7 +11,7 @@ const contactLinks = [
   {
     label: 'LinkedIn',
     value: 'Connect professionally',
-    href: 'https://linkedin.com/in/parthiban-duraisamy',
+    href: 'https://www.linkedin.com/in/parthiban-duraisamy-b73641341/',
     icon: FaLinkedin,
     className: 'linkedin',
     action: 'View Profile',
