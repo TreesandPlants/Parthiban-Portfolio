@@ -29,6 +29,7 @@ const contactLinks = [
 
 export default function Contact() {
 const { playSfx } = useSound()
+const videoRef = useRef(null)
 const [isVisible, setIsVisible] = useState(false)
 const [eyebrowComplete, setEyebrowComplete] = useState(false)
 const [firstLineComplete, setFirstLineComplete] = useState(false)
@@ -47,32 +48,34 @@ const [notification, setNotification] = useState({
 const [messagePrepared, setMessagePrepared] = useState(false)
 
 const notificationTimer = useRef(null)
-  const videoRef = useRef(null)
   const sectionRef = useRef(null)
 
   useEffect(() => {
-    const video = videoRef.current
-    const section = sectionRef.current
+  const section = sectionRef.current
 
-    if (!video || !section) return
+  if (!section) return
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-  setIsVisible(entry.isIntersecting)
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      setIsVisible(entry.isIntersecting)
 
-  if (entry.isIntersecting) {
-    video.play().catch(() => {})
-  } else {
-    video.pause()
-  }
-},
-      { threshold: 0.1 }
-    )
+      const video = section.querySelector('.contact-video')
 
-    observer.observe(section)
+      if (!video) return
 
-    return () => observer.disconnect()
-  }, [])
+      if (entry.isIntersecting) {
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+      }
+    },
+    { threshold: 0.1 }
+  )
+
+  observer.observe(section)
+
+  return () => observer.disconnect()
+}, [])
 
   const showNotification = (title, message, caption, type = 'success') => {
   clearTimeout(notificationTimer.current)
@@ -156,18 +159,19 @@ const handleSubmit = (event) => {
   id="contact"
   ref={sectionRef}
 >
-  <video
-    ref={videoRef}
-    className="contact-video"
-    autoPlay
-    muted
-    loop
-    playsInline
-    preload="metadata"
-    aria-hidden="true"
-  >
-    <source src="/videos/dark-forest-contact.mp4" type="video/mp4" />
-  </video>
+  
+<video
+  ref={videoRef}
+  className="contact-video"
+  src="/videos/optimized/dark-forest-contact.mp4"
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="auto"
+  aria-hidden="true"
+/>
+
 
   <div className="contact-overlay" />
   {/* Nature-inspired notification */}

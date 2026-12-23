@@ -27,25 +27,18 @@ export function MusicProvider({ children }) {
   useEffect(() => {
     const audio = new Audio(MUSIC_FILE)
 
-    audio.loop = false
+    audio.loop = true
     audio.preload = 'auto'
     audio.volume = 0
 
     audioRef.current = audio
 
-    const handleEnded = () => {
-      enabledRef.current = false
-      setEnabled(false)
-    }
-
-    audio.addEventListener('ended', handleEnded)
-
     return () => {
       if (fadeIntervalRef.current !== null) {
         window.clearInterval(fadeIntervalRef.current)
+        fadeIntervalRef.current = null
       }
 
-      audio.removeEventListener('ended', handleEnded)
       audio.pause()
       audioRef.current = null
     }
@@ -67,13 +60,8 @@ export function MusicProvider({ children }) {
 
     fadeIntervalRef.current = window.setInterval(() => {
       const elapsed = Date.now() - startTime
+      const progress = Math.min(elapsed / FADE_DURATION, 1)
 
-      const progress = Math.min(
-        elapsed / FADE_DURATION,
-        1
-      )
-
-      // Smooth ease-in-out interpolation.
       const easedProgress =
         progress * progress * (3 - 2 * progress)
 
@@ -86,7 +74,6 @@ export function MusicProvider({ children }) {
         fadeIntervalRef.current = null
 
         audio.volume = targetVolume
-
         onComplete?.()
       }
     }, FADE_INTERVAL)

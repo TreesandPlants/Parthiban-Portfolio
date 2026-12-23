@@ -56,7 +56,7 @@ function EarthVideoTransition({ onComplete }) {
         className={`transition-video ${
           videoVisible ? "video-visible" : "video-hidden"
         }`}
-        src="/videos/earth-cloud-transition.mp4"
+        src="/videos/earth-cloud-transition-optimized.mp4"
         autoPlay
         muted
         playsInline

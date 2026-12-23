@@ -112,36 +112,31 @@ const [logosReady, setLogosReady] = useState({})
     >
       
 {/* Layer 1: Floating underwater particles */}
+
 <video
   className="skills-video skills-video--particles"
+  src="/videos/optimized/underwater-particles.mp4"
   autoPlay
   muted
   loop
   playsInline
-  preload="metadata"
+  preload="auto"
   aria-hidden="true"
->
-  <source
-    src="/videos/underwater-particles.mp4"
-    type="video/mp4"
-  />
-</video>
+/>
 
 {/* Layer 2: Moving underwater light patterns */}
+
 <video
   className="skills-video skills-video--caustics"
+  src="/videos/optimized/underwater-caustics.mp4"
   autoPlay
   muted
   loop
   playsInline
-  preload="metadata"
+  preload="auto"
   aria-hidden="true"
->
-  <source
-    src="/videos/underwater-caustics.mp4"
-    type="video/mp4"
-  />
-</video>
+/>
+
 
 <div className="skills-overlay" />
 

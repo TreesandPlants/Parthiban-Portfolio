@@ -6,10 +6,12 @@ import TypingText from '../components/TypingText'
 import NatureCard from '../components/NatureCard'
 import useSectionAnimation from '../hooks/useSectionAnimation'
 import { useSound } from '../context/SoundContext'
+import LazyBackgroundVideo from '../components/LazyBackgroundVideo'
 
 export default function About() {
   const { playSfx } = useSound()
   const { sectionRef, isVisible } = useSectionAnimation()
+  const videoRef = useRef(null)
   const [resumeOpen, setResumeOpen] = useState(false)
 const resumeTriggerRef = useRef(null)
 
@@ -53,20 +55,18 @@ const closeResume = useCallback(() => {
       id="about"
     >
 
-      {/* Forest background */}
-      <video
-        className="about-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-      >
-        <source
-          src="/videos/mountain-forest.mp4"
-          type="video/mp4"
-        />
-      </video>
+      {/* Forest background - load when About becomes visible */}
+<video
+  ref={videoRef}
+  className="about-video"
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="auto"
+  src="/videos/optimized/mountain-forest.mp4"
+  aria-hidden="true"
+/>
 
       <div className="about-overlay" />
 

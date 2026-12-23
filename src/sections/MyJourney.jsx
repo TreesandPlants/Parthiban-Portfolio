@@ -427,17 +427,17 @@ const handleCloseMilestone = () => {
       id="journey"
       className={`journey-section ${isVisible ? 'is-visible' : ''}`}
     >
-      <video
-        className="journey-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-      >
-        <source src="/videos/journey-forest.mp4" type="video/mp4" />
-      </video>
+      
+<video
+  className="journey-video"
+  src="/videos/optimized/journey-forest.mp4"
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="auto"
+  aria-hidden="true"
+/>
 
       <div className="journey-overlay" />
 

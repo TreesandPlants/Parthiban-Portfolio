@@ -72,21 +72,17 @@ export default function Achievements() {
       id="achievements"
       ref={sectionRef}
     >
-      <video
-        ref={videoRef}
-        className="achievements-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-      >
-        <source
-          src="/videos/fire-achievements.mp4"
-          type="video/mp4"
-        />
-      </video>
+      
+<video
+  className="achievements-video"
+  src="/videos/optimized/fire-achievements.mp4"
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="auto"
+  aria-hidden="true"
+/>
 
       <div className="achievements-overlay" />
 

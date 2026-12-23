@@ -66,21 +66,18 @@ const closeProject = () => {
       id="projects"
       ref={sectionRef}
     >
-      <video
-        ref={videoRef}
-        className="projects-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-      >
-        <source
-          src="/videos/green-land-projects.mp4"
-          type="video/mp4"
-        />
-      </video>
+      
+<video
+  ref={videoRef}
+  className="projects-video"
+  src="/videos/optimized/green-land-projects.mp4"
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="auto"
+  aria-hidden="true"
+/>
 
       <div className="projects-overlay" />
 
